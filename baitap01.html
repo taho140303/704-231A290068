@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 1: Carousel - 704-MSSV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html" class="active">Bài 1</a></li>
+                <li><a href="baitap02.html">Bài 2</a></li>
+                <li><a href="baitap03.html">Bài 3</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card">
+            <h1>Carousel Hình Ảnh</h1>
+            <p style="margin-bottom: 2rem;">Tự động chuyển mỗi 3 giây. Có chuyển động mượt mà và responsive.</p>
+
+            <div class="carousel-container" id="carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide"><img src="images/slide1.svg" alt="Slide 1"></div>
+                    <div class="carousel-slide"><img src="images/slide2.svg" alt="Slide 2"></div>
+                    <div class="carousel-slide"><img src="images/slide3.svg" alt="Slide 3"></div>
+                    <div class="carousel-slide"><img src="images/slide4.svg" alt="Slide 4"></div>
+                    <div class="carousel-slide"><img src="images/slide5.svg" alt="Slide 5"></div>
+                    <div class="carousel-slide"><img src="images/slide6.svg" alt="Slide 6"></div>
+                </div>
+                <button class="carousel-btn prev-btn" id="prevBtn">&#10094;</button>
+                <button class="carousel-btn next-btn" id="nextBtn">&#10095;</button>
+                <div class="carousel-indicators" id="indicators"></div>
+            </div>
+
+            <div class="explanation"
+                style="margin-top: 3rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <h3>Logic Tư Duy:</h3>
+                <ul>
+                    <li><strong>CSS Transition:</strong> Sử dụng <code>transform: translateX(-index * 100%)</code> kết
+                        hợp với <code>transition</code> để tạo hiệu ứng trượt mượt mà.</li>
+                    <li><strong>Xử lý Index:</strong> Sử dụng toán tử module (%) hoặc kiểm tra biên (if index >= length
+                        -> index = 0) để tạo vòng lặp vô tận.</li>
+                    <li><strong>Performance:</strong> Sử dụng <code>requestAnimationFrame</code> hoặc CSS transitions
+                        thay vì thay đổi <code>left/top</code> liên tục bằng JS để tận dụng GPU hardware acceleration.
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

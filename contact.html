@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ - 704-MSSV</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="about.html">Giới thiệu</a></li>
+                <li><a href="contact.html" class="active">Liên hệ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card contact-section" style="max-width: 600px; margin: 0 auto;">
+            <h1>Liên Hệ</h1>
+            <p style="margin-bottom: 2rem;">Hãy để lại tin nhắn cho tôi nếu bạn có bất kỳ câu hỏi nào.</p>
+
+            <form id="contactForm">
+                <div>
+                    <input type="text" name="name" placeholder="Họ và tên của bạn" required>
+                </div>
+                <div>
+                    <input type="email" name="email" placeholder="Email của bạn" required>
+                </div>
+                <div>
+                    <textarea name="message" rows="5" placeholder="Nội dung tin nhắn..." required
+                        style="width:100%; padding: 0.8rem; background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.2); border-radius: 0.5rem; color: white; resize: vertical; margin-bottom: 1rem;"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Gửi Tin Nhắn</button>
+            </form>
+
+            <div id="contactFeedback" style="display:none; margin-top: 1rem; color: #4ade80; text-align: center;"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PhuongThao. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm')?.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const feedback = document.getElementById('contactFeedback');
+            feedback.style.display = 'block';
+            feedback.textContent = 'Cảm ơn bạn! Tin nhắn đã được gửi demo thành công.';
+            e.target.reset();
+        });
+    </script>
+</body>
+
+</html>

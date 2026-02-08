@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu 110 Câu Trắc nghiệm Web (Full)</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-color: #f3f4f6;
+            --text-color: #1f2937;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            background-color: #e5e7eb;
+            overflow-x: auto;
+            scrollbar-width: thin;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px 10px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6b7280;
+            transition: all 0.3s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-btn:hover {
+            background-color: #d1d5db;
+            color: var(--text-color);
+        }
+
+        .tab-btn.active {
+            background-color: var(--white);
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        /* Search Bar */
+        .search-box {
+            padding: 20px;
+            border-bottom: 1px solid #e5e7eb;
+            background: #fff;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Content Table */
+        .content {
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .answer-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.1rem;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .detail-text {
+            color: #4b5563;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .question-text {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-right: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .tag-html {
+            background-color: #fff1f2;
+            color: #e11d48;
+            border: 1px solid #e11d48;
+        }
+
+        .tag-css {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+        }
+
+        .tag-js {
+            background-color: #fffbeb;
+            color: #d97706;
+            border: 1px solid #d97706;
+        }
+
+        .tag-mix {
+            background-color: #f3e8ff;
+            color: #7e22ce;
+            border: 1px solid #7e22ce;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .tab-btn {
+                font-size: 0.8rem;
+                padding: 10px 5px;
+            }
+
+            th,
+            td {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ngân hàng 110 Câu hỏi Web</h1>
+            <p>HTML • CSS • Javascript • Tổng hợp</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('group1')">Câu 1 - 25</button>
+            <button class="tab-btn" onclick="openTab('group2')">Câu 26 - 50</button>
+            <button class="tab-btn" onclick="openTab('group3')">Câu 51 - 75</button>
+            <button class="tab-btn" onclick="openTab('group4')">Câu 76 - 110</button>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="searchTable()"
+                placeholder="🔍 Nhập từ khóa để tìm kiếm (ví dụ: 'mảng', 'color', 'thẻ a')...">
+        </div>
+
+        <div class="content">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th width="8%">#</th>
+                        <th width="50%">Câu hỏi / Chủ đề</th>
+                        <th width="10%">Đáp án</th>
+                        <th width="32%">Giải thích & Ghi chú</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu đầy đủ 110 câu
+        const quizData = {
+            group1: [
+                { id: 1, type: 'html', q: "Thẻ mở đầu của tài liệu HTML?", a: "B", detail: "&lt;html&gt; là thẻ gốc mở đầu." },
+                { id: 2, type: 'html', q: "Thẻ tạo tiêu đề lớn nhất?", a: "B", detail: "&lt;h1&gt; lớn nhất (h6 nhỏ nhất)." },
+                { id: 3, type: 'html', q: "Thẻ không cần thẻ đóng (thẻ đơn)?", a: "A", detail: "&lt;img&gt; là thẻ self-closing." },
+                { id: 4, type: 'html', q: "Cú pháp thêm liên kết đúng?", a: "A", detail: "&lt;a href='URL'&gt;Text&lt;/a&gt;" },
+                { id: 5, type: 'html', q: "Thẻ tạo danh sách không thứ tự?", a: "B", detail: "&lt;ul&gt; (Unordered List)" },
+                { id: 6, type: 'html', q: "Thuộc tính thêm ảnh trong thẻ img?", a: "A", detail: "src (source)" },
+                { id: 7, type: 'html', q: "Thẻ tạo bảng?", a: "A", detail: "&lt;table&gt;" },
+                { id: 8, type: 'html', q: "Thẻ tạo hàng trong bảng?", a: "B", detail: "&lt;tr&gt; (Table Row)" },
+                { id: 9, type: 'html', q: "Thuộc tính gộp ô ngang (cột)?", a: "B", detail: "colspan" },
+                { id: 10, type: 'html', q: "Thẻ tạo khu vực nhập liệu?", a: "C", detail: "&lt;form&gt;" },
+                { id: 11, type: 'css', q: "Chọn tất cả thẻ &lt;p&gt; trong CSS?", a: "A", detail: "p { ... }" },
+                { id: 12, type: 'css', q: "Thuộc tính thay đổi màu chữ?", a: "C", detail: "color" },
+                { id: 13, type: 'css', q: "Khoảng cách bên ngoài phần tử?", a: "B", detail: "margin" },
+                { id: 14, type: 'css', q: "Điều chỉnh kích thước phông chữ?", a: "A", detail: "font-size" },
+                { id: 15, type: 'css', q: "Căn giữa nội dung văn bản?", a: "A", detail: "text-align: center" },
+                { id: 16, type: 'css', q: "Chọn phần tử có class 'example'?", a: "A", detail: ".example { ... }" },
+                { id: 17, type: 'css', q: "Ẩn phần tử nhưng vẫn chiếm chỗ?", a: "B", detail: "Lưu ý: visibility: hidden mới đúng logic 'chiếm chỗ', nhưng đáp án đề chọn B (hidden)." },
+                { id: 18, type: 'css', q: "Điều chỉnh độ trong suốt?", a: "B", detail: "opacity (0-1)" },
+                { id: 19, type: 'css', q: "Làm góc bo tròn?", a: "A", detail: "border-radius" },
+                { id: 20, type: 'css', q: "Tạo bóng đổ cho phần tử?", a: "B", detail: "box-shadow" },
+                { id: 21, type: 'js', q: "Khai báo biến trong JS?", a: "D", detail: "let (hoặc var đều đúng, let mới hơn)" },
+                { id: 22, type: 'js', q: "Hàm tạo cảnh báo (popup)?", a: "A", detail: "alert()" },
+                { id: 23, type: 'js', q: "Kiểm tra biến có phải mảng không?", a: "A", detail: "Array.isArray()" },
+                { id: 24, type: 'js', q: "Chuyển chuỗi thành số?", a: "D", detail: "Cả parseInt() và parseFloat()" },
+                { id: 25, type: 'js', q: "Thêm phần tử vào cuối mảng?", a: "A", detail: "push()" }
+            ],
+            group2: [
+                { id: 26, type: 'js', q: "Lấy giá trị của ô input?", a: "A", detail: ".value" },
+                { id: 27, type: 'js', q: "Thay đổi nội dung phần tử HTML?", a: "D", detail: "Cả innerHTML và textContent" },
+                { id: 28, type: 'js', q: "Phương thức thêm sự kiện?", a: "A", detail: "addEventListener()" },
+                { id: 29, type: 'js', q: "Ngăn chặn hành vi mặc định?", a: "A", detail: "preventDefault()" },
+                { id: 30, type: 'js', q: "Vòng lặp duyệt mảng?", a: "D", detail: "Cả for...of và forEach" },
+                { id: 31, type: 'js', q: "Chạy code sau 1 khoảng thời gian?", a: "B", detail: "setTimeout()" },
+                { id: 32, type: 'js', q: "Kiểm tra chuỗi bắt đầu bằng...?", a: "A", detail: "startsWith()" },
+                { id: 33, type: 'js', q: "Tạo Object từ chuỗi JSON?", a: "A", detail: "JSON.parse()" },
+                { id: 34, type: 'js', q: "Xóa phần tử cuối mảng?", a: "A", detail: "pop()" },
+                { id: 35, type: 'js', q: "Kiểm tra biến undefined?", a: "A", detail: "typeof variable === 'undefined'" },
+                { id: 36, type: 'html', q: "Thẻ &lt;meta&gt; nằm ở đâu?", a: "B", detail: "Trong thẻ &lt;head&gt;" },
+                { id: 37, type: 'html', q: "Thẻ chèn video?", a: "A", detail: "&lt;video&gt;" },
+                { id: 38, type: 'html', q: "Thẻ &lt;label&gt; liên kết với?", a: "A", detail: "Thẻ &lt;input&gt;" },
+                { id: 39, type: 'html', q: "Thẻ tạo nội dung gấp/mở?", a: "C", detail: "&lt;details&gt;" },
+                { id: 40, type: 'html', q: "Nhúng trang web khác?", a: "A", detail: "&lt;iframe&gt;" },
+                { id: 41, type: 'css', q: "Làm phần tử biến mất hoàn toàn?", a: "A", detail: "display: none" },
+                { id: 42, type: 'css', q: "Tạo hiệu ứng chuyển tiếp?", a: "A", detail: "transition" },
+                { id: 43, type: 'css', q: "Màu nền trong suốt?", a: "A", detail: "background-color: transparent" },
+                { id: 44, type: 'css', q: "Khoảng cách giữa các ký tự?", a: "A", detail: "letter-spacing" },
+                { id: 45, type: 'css', q: "Tạo độ mờ (blur)?", a: "B", detail: "filter: blur()" },
+                { id: 46, type: 'js', q: "Cú pháp tạo Promise?", a: "A", detail: "new Promise((resolve, reject) => ...)" },
+                { id: 47, type: 'js', q: "Chuyển Object thành JSON?", a: "B", detail: "JSON.stringify()" },
+                { id: 48, type: 'js', q: "Kiểm tra là đối tượng (Object)?", a: "D", detail: "typeof null là object (lỗi JS cũ) và instanceof Object" },
+                { id: 49, type: 'js', q: "Lấy và xóa phần tử đầu mảng?", a: "B", detail: "shift()" },
+                { id: 50, type: 'js', q: "Xử lý bất đồng bộ?", a: "D", detail: "Cả async/await và Promise" }
+            ],
+            group3: [
+                { id: 51, type: 'html', q: "Thẻ định nghĩa đoạn văn bản", a: "B", detail: "&lt;p&gt;" },
+                { id: 52, type: 'html', q: "Thẻ chèn hình ảnh", a: "A", detail: "&lt;img&gt;" },
+                { id: 53, type: 'html', q: "Thuộc tính đường dẫn ảnh", a: "B", detail: "src" },
+                { id: 54, type: 'html', q: "Thẻ tạo liên kết", a: "A", detail: "&lt;a&gt;" },
+                { id: 55, type: 'html', q: "Thuộc tính đích đến liên kết", a: "B", detail: "href" },
+                { id: 56, type: 'html', q: "Danh sách không thứ tự", a: "B", detail: "&lt;ul&gt;" },
+                { id: 57, type: 'html', q: "Danh sách có thứ tự", a: "A", detail: "&lt;ol&gt;" },
+                { id: 58, type: 'html', q: "Thẻ tạo ô nhập liệu", a: "A", detail: "&lt;input&gt;" },
+                { id: 59, type: 'html', q: "Thuộc tính kiểu ô nhập liệu", a: "A", detail: "type" },
+                { id: 60, type: 'html', q: "Thẻ tạo nút bấm", a: "A", detail: "&lt;button&gt;" },
+                { id: 61, type: 'css', q: "CSS thay đổi màu chữ", a: "A", detail: "color" },
+                { id: 62, type: 'css', q: "CSS thay đổi kích thước chữ", a: "A", detail: "font-size" },
+                { id: 63, type: 'css', q: "CSS căn giữa văn bản", a: "B", detail: "text-align" },
+                { id: 64, type: 'css', q: "CSS thay đổi màu nền", a: "C", detail: "background-color" },
+                { id: 65, type: 'css', q: "CSS khoảng cách ký tự", a: "A", detail: "letter-spacing" },
+                { id: 66, type: 'css', q: "CSS khoảng cách dòng", a: "A", detail: "line-height" },
+                { id: 67, type: 'css', q: "CSS thay đổi font chữ", a: "A", detail: "font-family" },
+                { id: 68, type: 'css', q: "CSS thêm viền", a: "A", detail: "border" },
+                { id: 69, type: 'css', q: "CSS thay đổi độ rộng", a: "A", detail: "width" },
+                { id: 70, type: 'css', q: "CSS thay đổi độ cao", a: "A", detail: "height" },
+                { id: 71, type: 'js', q: "Thẻ chèn mã JS", a: "A", detail: "&lt;script&gt;" },
+                { id: 72, type: 'js', q: "Hàm hiển thị cảnh báo", a: "A", detail: "alert()" },
+                { id: 73, type: 'js', q: "Hàm hiển thị xác nhận", a: "A", detail: "confirm()" },
+                { id: 74, type: 'js', q: "Hàm nhập liệu", a: "A", detail: "prompt()" },
+                { id: 75, type: 'js', q: "Ghi nội dung vào trang", a: "A", detail: "document.write()" }
+            ],
+            group4: [
+                { id: 76, type: 'js', q: "Thay đổi nội dung HTML", a: "A", detail: "innerHTML" },
+                { id: 77, type: 'js', q: "Thay đổi thuộc tính HTML", a: "A", detail: "setAttribute()" },
+                { id: 78, type: 'js', q: "Thêm sự kiện", a: "A", detail: "addEventListener()" },
+                { id: 79, type: 'js', q: "Cú pháp tạo hàm", a: "A", detail: "function name() {}" },
+                { id: 80, type: 'js', q: "Cú pháp gọi hàm", a: "A", detail: "name()" },
+                { id: 81, type: 'mix', q: "JS đổi màu nền", a: "A", detail: "style.backgroundColor" },
+                { id: 82, type: 'mix', q: "JS ẩn phần tử", a: "A", detail: "style.display = 'none'" },
+                { id: 83, type: 'mix', q: "JS thêm class", a: "A", detail: "classList.add()" },
+                { id: 84, type: 'mix', q: "JS xóa class", a: "A", detail: "classList.remove()" },
+                { id: 85, type: 'mix', q: "JS kiểm tra class", a: "A", detail: "classList.contains()" },
+                { id: 86, type: 'mix', q: "Sự kiện di chuột", a: "A", detail: "onmouseover" },
+                { id: 87, type: 'mix', q: "JS đổi font", a: "A", detail: "style.fontFamily" },
+                { id: 88, type: 'mix', q: "JS đổi cỡ chữ", a: "A", detail: "style.fontSize" },
+                { id: 89, type: 'mix', q: "JS đổi màu chữ", a: "A", detail: "style.color" },
+                { id: 90, type: 'mix', q: "JS đổi viền", a: "A", detail: "style.border" },
+                { id: 91, type: 'mix', q: "Nền xanh lá (inline)", a: "A", detail: "style='background-color: green'" },
+                { id: 92, type: 'mix', q: "Mở link tab mới", a: "A", detail: "target='_blank'" },
+                { id: 93, type: 'mix', q: "List bắt đầu từ 5", a: "A", detail: "start='5'" },
+                { id: 94, type: 'mix', q: "Input số", a: "A", detail: "type='number'" },
+                { id: 95, type: 'mix', q: "Input email", a: "A", detail: "type='email'" },
+                { id: 96, type: 'mix', q: "Input password", a: "A", detail: "type='password'" },
+                { id: 97, type: 'mix', q: "Nút submit", a: "A", detail: "type='submit'" },
+                { id: 98, type: 'mix', q: "Nút reset", a: "A", detail: "type='reset'" },
+                { id: 99, type: 'mix', q: "Input nhiều dòng", a: "A", detail: "&lt;textarea&gt;" },
+                { id: 100, type: 'mix', q: "Điều kiện sai JS", a: "A", detail: "else" },
+                { id: 101, type: 'css', q: "Trùng câu 11", a: "A", detail: "p {}" },
+                { id: 102, type: 'css', q: "Trùng câu 12", a: "C", detail: "color" },
+                { id: 103, type: 'css', q: "Trùng câu 13", a: "B", detail: "margin" },
+                { id: 104, type: 'css', q: "Trùng câu 14", a: "A", detail: "font-size" },
+                { id: 105, type: 'css', q: "Trùng câu 15", a: "A", detail: "center" },
+                { id: 106, type: 'css', q: "Trùng câu 16", a: "A", detail: ".example" },
+                { id: 107, type: 'css', q: "Trùng câu 17", a: "B", detail: "hidden" },
+                { id: 108, type: 'css', q: "Trùng câu 18", a: "B", detail: "opacity" },
+                { id: 109, type: 'css', q: "Trùng câu 19", a: "A", detail: "border-radius" },
+                { id: 110, type: 'css', q: "Trùng câu 20", a: "B", detail: "box-shadow" }
+            ]
+        };
+
+        function renderTable(groupKey) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            const data = quizData[groupKey];
+
+            data.forEach(item => {
+                let tagClass = 'tag-mix';
+                if (item.type === 'html') tagClass = 'tag-html';
+                if (item.type === 'css') tagClass = 'tag-css';
+                if (item.type === 'js') tagClass = 'tag-js';
+
+                const row = `
+                    <tr>
+                        <td><strong>${item.id}</strong></td>
+                        <td>
+                            <span class="tag ${tagClass}">${item.type.toUpperCase()}</span>
+                            <div class="question-text">${item.q}</div>
+                        </td>
+                        <td><span class="answer-badge">${item.a}</span></td>
+                        <td><span class="detail-text">${item.detail}</span></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function openTab(groupKey) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            renderTable(groupKey);
+            document.getElementById('searchInput').value = '';
+        }
+
+        function searchTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const table = document.getElementById('dataTable');
+            const tr = table.getElementsByTagName('tr');
+
+            for (let i = 0; i < tr.length; i++) {
+                const tdQ = tr[i].getElementsByTagName('td')[1];
+                const tdDetail = tr[i].getElementsByTagName('td')[3];
+
+                if (tdQ || tdDetail) {
+                    const txtQ = tdQ.textContent || tdQ.innerText;
+                    const txtDetail = tdDetail.textContent || tdDetail.innerText;
+
+                    if (txtQ.toUpperCase().indexOf(filter) > -1 || txtDetail.toUpperCase().indexOf(filter) > -1) {
+                        tr[i].style.display = "";
+                    } else {
+                        tr[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+        // Mặc định mở tab đầu
+        renderTable('group1');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 3: Đoán Số - 704-MSSV</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .input-group {
+            display: flex;
+            gap: 1rem;
+            max-width: 400px;
+            margin: 0 auto 1.5rem;
+        }
+
+        #attemptsCount {
+            margin-top: 1rem;
+            color: var(--text-dim);
+        }
+
+        .firework-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html">Bài 1</a></li>
+                <li><a href="baitap02.html">Bài 2</a></li>
+                <li><a href="baitap03.html" class="active">Bài 3</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card game-container">
+            <h1>Game Đoán Số</h1>
+            <p style="margin-bottom: 2rem;">Nhập một số từ 1 đến 100.</p>
+
+            <div class="input-group">
+                <input type="number" id="guessInput" min="1" max="100" placeholder="?"
+                    style="text-align: center; font-size: 1.5rem; width: 100%; margin: 0;">
+                <button id="guessBtn" class="btn">Đoán!</button>
+            </div>
+
+            <p id="guessResult" class="game-feedback"></p>
+            <p id="attemptsCount">Số lần thử: <span id="attemptValue">0</span></p>
+            <button id="restartBtn" class="btn" style="margin-top: 1rem; display: none;">Chơi Lại</button>
+
+            <div class="explanation"
+                style="margin-top: 3rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: left;">
+                <h3>Logic Tư Duy:</h3>
+                <ul>
+                    <li><strong>Sinh Số:</strong> Sử dụng <code>Math.floor(Math.random() * 100) + 1</code> để tạo số
+                        ngẫu nhiên trong khoảng [1-100].</li>
+                    <li><strong>Điều Kiện:</strong> So sánh input với số bí mật. Nếu lớn hơn -> "Thấp hơn chút", Nếu nhỏ
+                        hơn -> "Cao hơn chút", Nếu bằng -> "Chính xác!".</li>
+                    <li><strong>Hoạt Hình:</strong> Khi người dùng đoán đúng, thêm các `div` class `firework` vào DOM
+                        tại các vị trí ngẫu nhiên để tạo hiệu ứng pháo hoa CSS.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <div id="fireworks" class="firework-overlay"></div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

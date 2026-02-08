@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 2: To-Do List - 704-MSSV</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .filter-panel {
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">PORTFOLIO</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="baitap01.html">Bài 1</a></li>
+                <li><a href="baitap02.html" class="active">Bài 2</a></li>
+                <li><a href="baitap03.html">Bài 3</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="card">
+            <h1>Danh Sách Công Việc</h1>
+            <p style="margin-bottom: 2rem;">Lưu vào LocalStorage, có tính năng thêm, sửa, xóa với giao diện Grid.</p>
+
+            <div class="todo-container">
+                <div class="todo-input-group">
+                    <input type="text" id="todoInput" placeholder="Nhập công việc cần làm..." autocomplete="off">
+                    <button id="addTodoBtn" class="btn">Thêm</button>
+                </div>
+
+                <div class="filter-panel" style="display:none;">
+                    <!-- Hidden for simple version, can be enabled later -->
+                    <button class="filter-btn active">Tất cả</button>
+                    <button class="filter-btn">Đang làm</button>
+                    <button class="filter-btn">Hoàn thành</button>
+                </div>
+
+                <div id="taskList" class="todo-list">
+                    <!-- Tasks will be rendered here via JS -->
+                </div>
+
+                <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; font-size: 0.9rem; color: var(--text-dim); text-align: right;"
+                    id="taskCount"></div>
+            </div>
+
+            <div class="explanation"
+                style="margin-top: 3rem; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+                <h3>Logic Tư Duy:</h3>
+                <ul>
+                    <li><strong>Mảng State:</strong> Lưu danh sách tasks vào một mảng objects
+                        <code>[{id, text, completed}]</code> để quản lý trạng thái tập trung (Single Source of Truth).
+                    </li>
+                    <li><strong>LocalStorage:</strong> Sử dụng <code>JSON.stringify()</code> để lưu vào storage và
+                        <code>JSON.parse()</code> để đọc lại khi load trang.</li>
+                    <li><strong>Render Hiệu Quả:</strong> Thay vì thao tác DOM trực tiếp từng phần tử khi cập nhật, hàm
+                        <code>render()</code> sẽ xóa nội dung cũ của list và render lại dựa trên mảng state (hoặc sử
+                        dụng DocumentFragment để giảm reflow nếu danh sách quá dài).</li>
+                    <li><strong>CSS Grid:</strong> Layout mỗi task item sử dụng Grid (text | edit | delete) để căn chỉnh
+                        dễ dàng và responsive.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
